@@ -30,7 +30,7 @@
 </div>
   <div class="card-back">
     <div class="card-content">
-     <h1 style="font-size: 50px; margin-top: -10px;"><span class="author"> <a href = "projects.html">Projects </a>| <a href = "pottery.html">Pottery</a></span></h1>
+     <h1 style="font-size: 50px; margin-top: -10px;"><span class="author"> <a href = "#projects">Projects </a>| <a href = "pottery.html">Pottery</a></span></h1>
    </div>
   </div>
 </div>
@@ -359,12 +359,16 @@ a:hover{
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 </style>
 
 <script>
 const card = document.querySelector('.card');
-const ding = new Audio('Ding.mp3');
-const pan = new Audio('Pipe.mp3');
+const ding = new Audio();
+const pan = new Audio();
 let flipCount = 0;
 
 const counterText = document.createElement('div');
@@ -379,6 +383,10 @@ window.addEventListener('scroll', function() {
 card.addEventListener('click', function() {
   flipCount++;
   card.classList.toggle('flipped');
+  if (flipCount === 3) {
+    ding.src = 'Ding.mp3';
+    pan.src = 'Pipe.mp3';
+  }
 
   if (flipCount % 15 === 0) ding.play();
   if (flipCount % 17 === 0) pan.play();

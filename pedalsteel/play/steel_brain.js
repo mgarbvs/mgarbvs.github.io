@@ -28,6 +28,15 @@ var WINDOW_MS = 12;  // notes this close together form one chord
 var GRACE_MS = 60;   // a string released this recently still counts as legato
 var STRING_KEYS = { 48: 9, 50: 8, 52: 7, 53: 6, 55: 5, 57: 4, 59: 3, 60: 2, 62: 1, 64: 0 }; // C3..E4 white keys
 var PEDAL_KEYS = { 36: 0, 38: 1, 40: 2, 41: 3, 43: 4, 45: 5, 47: 6 };                     // C2..B2 white keys
+// Sweetened tuning (the Sweet switch): cents added to a string's pre-bar note, by its pitch class above E, so the bar
+// transposes the tuning and each pedal/lever brings its own. Thirds flat, the RKL minor third sharp, as steel players tune; tune by ear.
+var SWEET = [0, 0, 2, 16, -14, -2, 0, 2, 0, -12, -10, -12]; // E F F# G G# A A# B C C# D D#
+// The Human switch (Chords mode picking): tune by ear.
+var HUMAN_VEL = 0.08;  // per-string velocity jitter, +-
+var HUMAN_MS = 3;      // per-string timing jitter on top of the Strum spacing, +- ms
+var THUMB_VEL = 0.9;   // strings 7-10 (thumb) are picked a little softer, so darker
+var SCOOP_P = 0.25;    // chance a fresh chord is picked a fret low and slid up into pitch
+var SCOOP_MS = 70;     // ... this long after the last string is picked
 var MPE_BEND = 48;   // per-note pitch bend range (semitones), the MPE default
 
 function offsets(mask, only) {
@@ -73,9 +82,10 @@ function reset() {
     S = {
         mode: 0, bar: 0, barDial: 0, bendFrets: 0,
         auto: 0, manual: 0, keyPedals: 0, used: 0, // used: latched pedals the current chord needs
-        slide: 180, ringMs: 12000, blocks: 0, strum: 12, bendIn: 0.4, vibKnob: 0.25, modwheel: 0, sustain: false,
+        slide: 180, ringMs: 15000, blocks: 0, strum: 12, bendIn: 0.4, vibKnob: 0.3, modwheel: 0, sustain: false,
         keys: {},        // held key → folded note (chords mode) / string (strings mode)
         pending: [],     // [{n, v, tap, ch}] notes waiting for the chord window
+        sweet: false, human: false, scoop: false,
         mpe: true,       // MPE switch: off = every channel plays like channel 1
         chan: 1,         // MIDI channel of the message being handled (midiparse sends it first)
         expr: {},        // MPE channel (2..16) → {bend, press, slide} for the note on it
@@ -97,12 +107,15 @@ var bendTask = typeof Task !== "undefined" ? new Task(applyBend, this) : null;
 // ── Output helpers ─────────────────────────────────────────────────────────
 
 function mask() { return S.auto | S.manual | S.keyPedals; }
-function pedalTime() { return Math.max(60, Math.min(400, S.slide * 0.6)); }
+function pedalTime() { return Math.max(30, Math.min(400, S.slide * 0.28)); } // 50 ms at the default, matched to pitch-tracked real pedal moves
 
 function target(s) {
     var m = mask(), off = offs(m)[s];
-    return OPEN[s] + S.bar + S.bendFrets + off + S.str[s].offset + S.str[s].mpe - S.str[s].pre - (off ? 0 : cabDrop(m));
+    return OPEN[s] + S.bar + S.bendFrets + off + S.str[s].offset + S.str[s].mpe - S.str[s].pre - (off ? 0 : cabDrop(m))
+        + (S.sweet ? SWEET[((OPEN[s] + off + S.str[s].offset - (S.scoop ? 0 : S.str[s].pre) - 64) % 12 + 12) % 12] / 100 : 0);
 }
+
+function jitter(x) { return x * (2 * Math.random() - 1); } // +-x
 
 function cabDrop(m) {
     var n = 0;
@@ -314,6 +327,8 @@ function ring(ms) { S.ringMs = ms; } // Sustain knob: strings fall 60 dB over th
 function strum(ms) { S.strum = ms; }
 function bendin(pct) { S.bendIn = pct / 100; }
 function vibrato(pct) { S.vibKnob = pct / 100; vibOut(); }
+function sweet(on) { S.sweet = !!on; sendPitches(20); }
+function human(on) { S.human = !!on; }
 
 function init() {
     for (var s = 0; s < 10; s++) S.sent[s] = -1;
@@ -445,7 +460,7 @@ function solve() {
             if (assigned[CHANGES[p][j][0]]) S.used |= 1 << p;
 
     // Pedal "cry": sometimes pick the chord unpedaled, then press the pedals.
-    var raise = offsets(S.auto, RAISES), plucks = [];
+    var raise = offsets(S.auto, RAISES), plucks = [], cry = false;
     var bendInNow = S.auto & RAISES && Math.random() < S.bendIn;
     for (i = 0; i < v.assign.length; i++) {
         var a = v.assign[i];
@@ -458,9 +473,12 @@ function solve() {
             if (now - S.str[a.s].pluckedAt > S.ringMs / 3) plucks.push(a); // faded 20 dB+: pick it as it slides
             continue;
         }
-        if (bendInNow && raise[a.s] > 0) S.str[a.s].pre = raise[a.s];
+        if (bendInNow && raise[a.s] > 0) { S.str[a.s].pre = raise[a.s]; cry = true; }
         plucks.push(a);
     }
+    // Human bar scoop: some fresh chords are picked a fret low and slid up into pitch (not on top of a pedal cry).
+    S.scoop = S.human && !legato && !cry && Math.random() < SCOOP_P;
+    if (S.scoop) for (i = 0; i < plucks.length; i++) S.str[plucks[i].s].pre = 1;
 
     // Ringing strings glide; strings about to be picked snap to pitch.
     var snap = {};
@@ -470,12 +488,17 @@ function solve() {
     plucks.sort(function (x, y) { return y.s - x.s; }); // strum low → high
     for (i = 0; i < plucks.length; i++) {
         var r = required[plucks[i].i];
-        pluckString(plucks[i].s, r.v, i * S.strum);
+        var vel = r.v, delay = i * S.strum;
+        if (S.human) {
+            vel = Math.min(1, vel * (1 + jitter(HUMAN_VEL)) * (plucks[i].s >= 6 ? THUMB_VEL : 1));
+            delay = Math.max(0, delay + jitter(HUMAN_MS));
+        }
+        pluckString(plucks[i].s, vel, delay);
         if (r.tap && !S.sustain) damp(plucks[i].s);
     }
     for (s = 0; s < 10; s++) if (S.str[s].pre) {
         S.prebend = true;
-        if (bendTask) bendTask.schedule(plucks.length * S.strum + 90); else applyBend();
+        if (bendTask) bendTask.schedule(plucks.length * S.strum + (S.scoop ? SCOOP_MS : 90)); else applyBend();
         break;
     }
 }
@@ -483,14 +506,15 @@ function solve() {
 function applyBend() {
     for (var s = 0; s < 10; s++) S.str[s].pre = 0;
     S.prebend = null;
-    sendPitches(pedalTime());
+    sendPitches(S.scoop ? S.slide * 0.6 : pedalTime()); // a scoop is slower than a pedal move
+    S.scoop = false;
 }
 
 if (typeof module !== "undefined") {
     module.exports = {
         get S() { return S; }, reset: reset, note: note, noteoff: noteoff, solve: solve, applyBend: applyBend,
         bend: bend, cc: cc, chan: chan, touch: touch, mpe: mpe, mode: mode, bar: bar, pedal: pedal, pluck: pluck, init: init,
-        bendin: bendin, strum: strum, slide: slide, ring: ring, vibrato: vibrato,
+        bendin: bendin, strum: strum, slide: slide, ring: ring, vibrato: vibrato, sweet: sweet, human: human,
         offsets: offsets, findVoicing: findVoicing, target: target, OPEN: OPEN, COMBOS: COMBOS
     };
 }

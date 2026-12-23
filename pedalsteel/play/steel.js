@@ -21,9 +21,9 @@ export var KNOBS = [
     ["slide", "Slide", 20, 1000, 180, "slide", null],
     ["strum", "Strum", 0, 80, 12, "strum", null],
     ["bendin", "Bend In", 0, 100, 40, "bendin", null],
-    ["vibrato", "Vibrato", 0, 100, 25, "vibrato", null],
+    ["vibrato", "Vibrato", 0, 100, 30, "vibrato", null],
     ["swell", "Swell", 0, 2000, 0, null, "swell"],
-    ["sustain", "Sustain", 2000, 30000, 12000, "ring", "sustain"],
+    ["sustain", "Sustain", 2000, 30000, 15000, "ring", "sustain"],
     ["tone", "Tone", 0, 100, 60, null, "tone"],
     ["reverb", "Reverb", 0, 100, 30, null, "reverb"],
     ["volume", "Volume", -40, 6, 0, null, "volume"]
@@ -40,8 +40,10 @@ export function makeBrain(src, Task, toEngine, toNeck) {
         if (k[5]) b[k[5]](v);
         if (k[6]) toEngine(k[6], v);
     };
-    // Max's load order: every control pushes its value (mpe switch on, mode Chords), then init.
-    b.mode(0); b.mpe(1);
+    // The Sweet and Human switches: both go to the brain, Human to gen~ too (volume riding, vibrato drift, re-pick damp).
+    b.setSwitch = function (id, on) { b[id](on); if (id === "human") toEngine(id, on); };
+    // Max's load order: every control pushes its value (mpe switch on, mode Chords, Sweet and Human off), then init.
+    b.mode(0); b.mpe(1); b.setSwitch("sweet", 0); b.setSwitch("human", 0);
     KNOBS.forEach(function (k) { b.setKnob(k[0], k[4]); });
     b.init();
     return b;

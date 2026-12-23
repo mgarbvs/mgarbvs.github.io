@@ -1,11 +1,16 @@
-Param vib(0.25);
-Param sustain(12000);
+Param vib(0.3);
+Param sustain(15000);
 Param tone(60);
 Param swell(0);
 Param blockall(0);
 History lastba(0);
 History vibph(0);
 History vibenv(0);
+History vtr(0);
+History vtd(0);
+History vr(0);
+History vd(0);
+History vcnt(0);
 Param p0(66);
 Param g0(0);
 Param k0(0);
@@ -13,9 +18,13 @@ Param v0(0.8);
 Param w0(0);
 Param d0(1);
 Delay dl0(8192);
+Delay dl20(8192);
+History lp20(0);
+History sh20(0);
 History cur0(66);
 History last0(66);
-History slope0(0);
+History st0(66);
+History tot0(1);
 History left0(0);
 History lastk0(0);
 History wait0(-1);
@@ -30,6 +39,14 @@ History blk0(0);
 History lasts0(0);
 History symlp0(0);
 History symhp0(0);
+History sh0(0);
+History exlp20(0);
+History live0(0);
+History hold0(0);
+History az0a(0);
+History az0b(0);
+History az20a(0);
+History az20b(0);
 Param x0(1);
 Param t0(0.5);
 History xs0(1);
@@ -42,9 +59,13 @@ Param v1(0.8);
 Param w1(0);
 Param d1(1);
 Delay dl1(8192);
+Delay dl21(8192);
+History lp21(0);
+History sh21(0);
 History cur1(63);
 History last1(63);
-History slope1(0);
+History st1(63);
+History tot1(1);
 History left1(0);
 History lastk1(0);
 History wait1(-1);
@@ -59,6 +80,14 @@ History blk1(0);
 History lasts1(0);
 History symlp1(0);
 History symhp1(0);
+History sh1(0);
+History exlp21(0);
+History live1(0);
+History hold1(0);
+History az1a(0);
+History az1b(0);
+History az21a(0);
+History az21b(0);
 Param x1(1);
 Param t1(0.5);
 History xs1(1);
@@ -71,9 +100,13 @@ Param v2(0.8);
 Param w2(0);
 Param d2(1);
 Delay dl2(8192);
+Delay dl22(8192);
+History lp22(0);
+History sh22(0);
 History cur2(68);
 History last2(68);
-History slope2(0);
+History st2(68);
+History tot2(1);
 History left2(0);
 History lastk2(0);
 History wait2(-1);
@@ -88,6 +121,14 @@ History blk2(0);
 History lasts2(0);
 History symlp2(0);
 History symhp2(0);
+History sh2(0);
+History exlp22(0);
+History live2(0);
+History hold2(0);
+History az2a(0);
+History az2b(0);
+History az22a(0);
+History az22b(0);
 Param x2(1);
 Param t2(0.5);
 History xs2(1);
@@ -100,9 +141,13 @@ Param v3(0.8);
 Param w3(0);
 Param d3(1);
 Delay dl3(8192);
+Delay dl23(8192);
+History lp23(0);
+History sh23(0);
 History cur3(64);
 History last3(64);
-History slope3(0);
+History st3(64);
+History tot3(1);
 History left3(0);
 History lastk3(0);
 History wait3(-1);
@@ -117,6 +162,14 @@ History blk3(0);
 History lasts3(0);
 History symlp3(0);
 History symhp3(0);
+History sh3(0);
+History exlp23(0);
+History live3(0);
+History hold3(0);
+History az3a(0);
+History az3b(0);
+History az23a(0);
+History az23b(0);
 Param x3(1);
 Param t3(0.5);
 History xs3(1);
@@ -129,9 +182,13 @@ Param v4(0.8);
 Param w4(0);
 Param d4(1);
 Delay dl4(8192);
+Delay dl24(8192);
+History lp24(0);
+History sh24(0);
 History cur4(59);
 History last4(59);
-History slope4(0);
+History st4(59);
+History tot4(1);
 History left4(0);
 History lastk4(0);
 History wait4(-1);
@@ -146,6 +203,14 @@ History blk4(0);
 History lasts4(0);
 History symlp4(0);
 History symhp4(0);
+History sh4(0);
+History exlp24(0);
+History live4(0);
+History hold4(0);
+History az4a(0);
+History az4b(0);
+History az24a(0);
+History az24b(0);
 Param x4(1);
 Param t4(0.5);
 History xs4(1);
@@ -158,9 +223,13 @@ Param v5(0.8);
 Param w5(0);
 Param d5(1);
 Delay dl5(8192);
+Delay dl25(8192);
+History lp25(0);
+History sh25(0);
 History cur5(56);
 History last5(56);
-History slope5(0);
+History st5(56);
+History tot5(1);
 History left5(0);
 History lastk5(0);
 History wait5(-1);
@@ -175,6 +244,14 @@ History blk5(0);
 History lasts5(0);
 History symlp5(0);
 History symhp5(0);
+History sh5(0);
+History exlp25(0);
+History live5(0);
+History hold5(0);
+History az5a(0);
+History az5b(0);
+History az25a(0);
+History az25b(0);
 Param x5(1);
 Param t5(0.5);
 History xs5(1);
@@ -187,9 +264,13 @@ Param v6(0.8);
 Param w6(0);
 Param d6(1);
 Delay dl6(8192);
+Delay dl26(8192);
+History lp26(0);
+History sh26(0);
 History cur6(54);
 History last6(54);
-History slope6(0);
+History st6(54);
+History tot6(1);
 History left6(0);
 History lastk6(0);
 History wait6(-1);
@@ -204,6 +285,14 @@ History blk6(0);
 History lasts6(0);
 History symlp6(0);
 History symhp6(0);
+History sh6(0);
+History exlp26(0);
+History live6(0);
+History hold6(0);
+History az6a(0);
+History az6b(0);
+History az26a(0);
+History az26b(0);
 Param x6(1);
 Param t6(0.5);
 History xs6(1);
@@ -216,9 +305,13 @@ Param v7(0.8);
 Param w7(0);
 Param d7(1);
 Delay dl7(8192);
+Delay dl27(8192);
+History lp27(0);
+History sh27(0);
 History cur7(52);
 History last7(52);
-History slope7(0);
+History st7(52);
+History tot7(1);
 History left7(0);
 History lastk7(0);
 History wait7(-1);
@@ -233,6 +326,14 @@ History blk7(0);
 History lasts7(0);
 History symlp7(0);
 History symhp7(0);
+History sh7(0);
+History exlp27(0);
+History live7(0);
+History hold7(0);
+History az7a(0);
+History az7b(0);
+History az27a(0);
+History az27b(0);
 Param x7(1);
 Param t7(0.5);
 History xs7(1);
@@ -245,9 +346,13 @@ Param v8(0.8);
 Param w8(0);
 Param d8(1);
 Delay dl8(8192);
+Delay dl28(8192);
+History lp28(0);
+History sh28(0);
 History cur8(50);
 History last8(50);
-History slope8(0);
+History st8(50);
+History tot8(1);
 History left8(0);
 History lastk8(0);
 History wait8(-1);
@@ -262,6 +367,14 @@ History blk8(0);
 History lasts8(0);
 History symlp8(0);
 History symhp8(0);
+History sh8(0);
+History exlp28(0);
+History live8(0);
+History hold8(0);
+History az8a(0);
+History az8b(0);
+History az28a(0);
+History az28b(0);
 Param x8(1);
 Param t8(0.5);
 History xs8(1);
@@ -274,9 +387,13 @@ Param v9(0.8);
 Param w9(0);
 Param d9(1);
 Delay dl9(8192);
+Delay dl29(8192);
+History lp29(0);
+History sh29(0);
 History cur9(47);
 History last9(47);
-History slope9(0);
+History st9(47);
+History tot9(1);
 History left9(0);
 History lastk9(0);
 History wait9(-1);
@@ -291,11 +408,20 @@ History blk9(0);
 History lasts9(0);
 History symlp9(0);
 History symhp9(0);
+History sh9(0);
+History exlp29(0);
+History live9(0);
+History hold9(0);
+History az9a(0);
+History az9b(0);
+History az29a(0);
+History az29b(0);
 Param x9(1);
 Param t9(0.5);
 History xs9(1);
 History ts9(0.5);
 History tl9(0);
+Param amp(1);
 History symsum(0);
 History puxl1(0);
 History puxl2(0);
@@ -308,8 +434,10 @@ History puyr2(0);
 Param reverb(30);
 Param volume(0);
 Param volpedal(1);
+Param human(0);
 History volsm(1);
 History revsm(0.3);
+History rdenv(0);
 History dcxl(0);
 History dcyl(0);
 History dcxr(0);
@@ -334,21 +462,56 @@ Delay rvar2(8192);
 Delay rvar3(8192);
 Delay rvar4(8192);
 Delay rvar5(8192);
+History aq0lx1(0);
+History aq0lx2(0);
+History aq0ly1(0);
+History aq0ly2(0);
+History aq0rx1(0);
+History aq0rx2(0);
+History aq0ry1(0);
+History aq0ry2(0);
+History aq1lx1(0);
+History aq1lx2(0);
+History aq1ly1(0);
+History aq1ly2(0);
+History aq1rx1(0);
+History aq1rx2(0);
+History aq1ry1(0);
+History aq1ry2(0);
+History aq2lx1(0);
+History aq2lx2(0);
+History aq2ly1(0);
+History aq2ly2(0);
+History aq2rx1(0);
+History aq2rx2(0);
+History aq2ry1(0);
+History aq2ry2(0);
+History aq3lx1(0);
+History aq3lx2(0);
+History aq3ly1(0);
+History aq3ly2(0);
+History aq3rx1(0);
+History aq3rx2(0);
+History aq3ry1(0);
+History aq3ry2(0);
 sr = samplerate;
-n = 0; f = 0; per = 0; omega = 0; bb = 0; look = 0; x = 0; y = 0; yd = 0; s = 0; sy = 0; plucked = 0; L = 0; R = 0; pkr = 0; pkn = 0; pkx = 0; symacc = 0; othersum = 0;
+n = 0; f = 0; per = 0; omega = 0; look = 0; x = 0; y = 0; yd = 0; s = 0; sy = 0; plucked = 0; L = 0; R = 0; pkr = 0; pkn = 0; pkx = 0; pkr2 = 0; pkn2 = 0; pkx2 = 0; symacc = 0; othersum = 0; look2 = 0; y2 = 0; yd2 = 0; gl = 0; tb = 0; b = 0; shg = 0; sha = 0; dr = 0; di = 0; dd = 0; hr = 0; hi = 0; u = 0; go = 0; ib = 0; tk = 0; ak = 0; yl = 0; u2 = 0;
 blkall = blockall != lastba; lastba = blockall;
-vibph = wrap(vibph + 5.5 / sr, 0, 1);
+vcnt = vcnt - 1;
+if (human > 0 && vcnt <= 0) { vtr = noise(); vtd = noise(); vcnt = 0.8 * sr; }
+vr = vr + 2.5 / sr * (vtr - vr); vd = vd + 2.5 / sr * (vtd - vd);
+vibph = wrap(vibph + 3.9 * (1 + 0.1 * human * vr) / sr, 0, 1);
 vibenv = min(1, vibenv + 1 / (0.7 * sr));
-vibamt = sin(vibph * twopi) * vib * 0.3 * vibenv;
-b = 1 - (0.3 + 0.0065 * tone);
-bd = 1 - (0.3 + 0.0065 * tone) * 0.6;
+vibamt = sin(vibph * twopi) * vib * 0.3 * max(0, vibenv) * (1 + 0.2 * human * vd);
+tb = exp2((60 - tone) / 15);
 pickc = 0.15 + 0.008 * tone;
 swelling = swell > 1;
 swinc = 1 / max(1, swell * sr / 1000);
 
 // string 0
-if (p0 != last0) { n = max(1, g0 * sr / 1000); slope0 = (p0 - cur0) / n; left0 = n; last0 = p0; }
-if (left0 > 0) { cur0 = cur0 + slope0; left0 = left0 - 1; if (left0 <= 0) { cur0 = last0; } }
+if (p0 != last0) { n = max(1, g0 * sr / 1000); st0 = cur0; tot0 = n; left0 = n; last0 = p0; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left0 > 0) { left0 = left0 - 1; cur0 = st0 + (last0 - st0) * (0.5 * (1 - left0 / tot0) + 0.25 * (1 - cos(pi * (1 - left0 / tot0)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -361,33 +524,64 @@ f = mtof(cur0 + vibamt + 0.015);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d0 != lastd0) { lastd0 = d0; blk0 = d0 > 0 ? 0.4 * sr : 0; }
-if (blkall && d0 > 0) { blk0 = 0.4 * sr; }
+if (d0 != lastd0) { lastd0 = d0; blk0 = d0 > 0 ? 0.4 * sr : 0; if (d0 > 0) { live0 = 0; } }
+if (blkall > 0 && d0 > 0) { blk0 = 0.4 * sr; live0 = 0; }
 blk0 = max(0, blk0 - 1);
-bb = blk0 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 9.628653623593873e-09 * sr * sr * sr * pow(f, -1.7);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k0 != lastk0) { lastk0 = k0; wait0 = w0 * sr / 1000; }
+go = 0;
 if (wait0 >= 0) {
     wait0 = wait0 - 1;
-    if (wait0 < 0) { burst0 = per; vel0 = v0; pol0 = noise() < 0 ? -1 : 1; env0 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait0 < 0) { if (human > 0 && live0 > 0) { hold0 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold0 > 0) { hold0 = hold0 - 1; if (hold0 <= 0) { go = 1; } }
+if (go > 0) { burst0 = per; vel0 = v0; pol0 = noise() < 0 ? -1 : 1; env0 = swelling > 0 ? 0 : 1; plucked = 1; live0 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live0 = max(0, live0 - 1);
 x = 0;
 pkr = clamp(0.000540549 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst0 > 0) {
     pkx = ((pol0 * (burst0 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel0 * 0.32;
+    pkx2 = ((pol0 * (burst0 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel0 * 0.32;
     burst0 = burst0 - 1;
 }
 exlp0 = exlp0 + pickc * vel0 * (pkx - exlp0);
 x = exlp0;
-y = dl0.read(look, interp="cubic");
-yd = dl0.read(look + 0.000193053 * sr, interp="cubic");
-lp0 = (1 - bb) * y + bb * lp0;
-dl0.write(clamp((lp0 + (blk0 > 0 ? 0 : coup0 * 0.008)) * exp(-6.9078 * per / ((blk0 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env0 = swelling ? min(1, env0 + swinc) : 1;
+exlp20 = exlp20 + pickc * vel0 * (pkx2 - exlp20);
+y = dl0.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl0.read(look + 1 + 0.000193053 * sr, interp="cubic");
+look2 = min(8190, look * 1.000173302);                          // second polarization, a fraction of a cent away
+y2 = dl20.read(look2 + 1, interp="cubic");
+yd2 = dl20.read(look2 + 1 + 0.000193053 * sr, interp="cubic");
+lp0 = (1 - b) * y + b * lp0;
+sh0 = (1 - sha) * lp0 + sha * sh0;
+u = shg * lp0 + (1 - shg) * sh0;
+yl = ak * u + az0a; az0a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az0b; az0b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk0 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold0 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl0.write(clamp((u + (blk0 > 0 ? 0 : coup0 * 0.008)) * gl + x, -4, 4));
+lp20 = (1 - b) * y2 + b * lp20;
+sh20 = (1 - sha) * lp20 + sha * sh20;
+u2 = shg * lp20 + (1 - shg) * sh20;
+yl = ak * u2 + az20a; az20a = u2 - ak * yl;
+u2 = ak * yl + az20b; az20b = yl - ak * u2;
+dl20.write(clamp(u2 * gl + 0.5 * exlp20, -4, 4));
+env0 = swelling > 0 ? min(1, env0 + swinc) : 1;
 sy = y * env0 * env0 * xs0;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env0 * env0;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env0 * env0;      // what the pickup hears (both planes)
 xs0 = xs0 + 0.002 * (x0 - xs0); ts0 = ts0 + 0.002 * (t0 - ts0);
 tl0 = tl0 + 0.15 * (s - tl0);
 s = (tl0 + (s - tl0) * exp2(ts0 * 3 - 1.5)) * xs0;
@@ -398,8 +592,9 @@ symacc = symacc + sy;
 
 
 // string 1
-if (p1 != last1) { n = max(1, g1 * sr / 1000); slope1 = (p1 - cur1) / n; left1 = n; last1 = p1; }
-if (left1 > 0) { cur1 = cur1 + slope1; left1 = left1 - 1; if (left1 <= 0) { cur1 = last1; } }
+if (p1 != last1) { n = max(1, g1 * sr / 1000); st1 = cur1; tot1 = n; left1 = n; last1 = p1; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left1 > 0) { left1 = left1 - 1; cur1 = st1 + (last1 - st1) * (0.5 * (1 - left1 / tot1) + 0.25 * (1 - cos(pi * (1 - left1 / tot1)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -412,33 +607,64 @@ f = mtof(cur1 + vibamt + -0.01);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d1 != lastd1) { lastd1 = d1; blk1 = d1 > 0 ? 0.4 * sr : 0; }
-if (blkall && d1 > 0) { blk1 = 0.4 * sr; }
+if (d1 != lastd1) { lastd1 = d1; blk1 = d1 > 0 ? 0.4 * sr : 0; if (d1 > 0) { live1 = 0; } }
+if (blkall > 0 && d1 > 0) { blk1 = 0.4 * sr; live1 = 0; }
 blk1 = max(0, blk1 - 1);
-bb = blk1 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 2.2399876545624302e-08 * sr * sr * sr * pow(f, -1.7);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k1 != lastk1) { lastk1 = k1; wait1 = w1 * sr / 1000; }
+go = 0;
 if (wait1 >= 0) {
     wait1 = wait1 - 1;
-    if (wait1 < 0) { burst1 = per; vel1 = v1; pol1 = noise() < 0 ? -1 : 1; env1 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait1 < 0) { if (human > 0 && live1 > 0) { hold1 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold1 > 0) { hold1 = hold1 - 1; if (hold1 <= 0) { go = 1; } }
+if (go > 0) { burst1 = per; vel1 = v1; pol1 = noise() < 0 ? -1 : 1; env1 = swelling > 0 ? 0 : 1; plucked = 1; live1 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live1 = max(0, live1 - 1);
 x = 0;
 pkr = clamp(0.000642824 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst1 > 0) {
     pkx = ((pol1 * (burst1 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel1 * 0.32;
+    pkx2 = ((pol1 * (burst1 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel1 * 0.32;
     burst1 = burst1 - 1;
 }
 exlp1 = exlp1 + pickc * vel1 * (pkx - exlp1);
 x = exlp1;
-y = dl1.read(look, interp="cubic");
-yd = dl1.read(look + 0.00022958 * sr, interp="cubic");
-lp1 = (1 - bb) * y + bb * lp1;
-dl1.write(clamp((lp1 + (blk1 > 0 ? 0 : coup1 * 0.008)) * exp(-6.9078 * per / ((blk1 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env1 = swelling ? min(1, env1 + swinc) : 1;
+exlp21 = exlp21 + pickc * vel1 * (pkx2 - exlp21);
+y = dl1.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl1.read(look + 1 + 0.00022958 * sr, interp="cubic");
+look2 = min(8190, look * 0.99986138);                          // second polarization, a fraction of a cent away
+y2 = dl21.read(look2 + 1, interp="cubic");
+yd2 = dl21.read(look2 + 1 + 0.00022958 * sr, interp="cubic");
+lp1 = (1 - b) * y + b * lp1;
+sh1 = (1 - sha) * lp1 + sha * sh1;
+u = shg * lp1 + (1 - shg) * sh1;
+yl = ak * u + az1a; az1a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az1b; az1b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk1 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold1 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl1.write(clamp((u + (blk1 > 0 ? 0 : coup1 * 0.008)) * gl + x, -4, 4));
+lp21 = (1 - b) * y2 + b * lp21;
+sh21 = (1 - sha) * lp21 + sha * sh21;
+u2 = shg * lp21 + (1 - shg) * sh21;
+yl = ak * u2 + az21a; az21a = u2 - ak * yl;
+u2 = ak * yl + az21b; az21b = yl - ak * u2;
+dl21.write(clamp(u2 * gl + 0.5 * exlp21, -4, 4));
+env1 = swelling > 0 ? min(1, env1 + swinc) : 1;
 sy = y * env1 * env1 * xs1;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env1 * env1;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env1 * env1;      // what the pickup hears (both planes)
 xs1 = xs1 + 0.002 * (x1 - xs1); ts1 = ts1 + 0.002 * (t1 - ts1);
 tl1 = tl1 + 0.15 * (s - tl1);
 s = (tl1 + (s - tl1) * exp2(ts1 * 3 - 1.5)) * xs1;
@@ -449,8 +675,9 @@ symacc = symacc + sy;
 
 
 // string 2
-if (p2 != last2) { n = max(1, g2 * sr / 1000); slope2 = (p2 - cur2) / n; left2 = n; last2 = p2; }
-if (left2 > 0) { cur2 = cur2 + slope2; left2 = left2 - 1; if (left2 <= 0) { cur2 = last2; } }
+if (p2 != last2) { n = max(1, g2 * sr / 1000); st2 = cur2; tot2 = n; left2 = n; last2 = p2; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left2 > 0) { left2 = left2 - 1; cur2 = st2 + (last2 - st2) * (0.5 * (1 - left2 / tot2) + 0.25 * (1 - cos(pi * (1 - left2 / tot2)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -463,33 +690,64 @@ f = mtof(cur2 + vibamt + 0.005);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d2 != lastd2) { lastd2 = d2; blk2 = d2 > 0 ? 0.4 * sr : 0; }
-if (blkall && d2 > 0) { blk2 = 0.4 * sr; }
+if (d2 != lastd2) { lastd2 = d2; blk2 = d2 > 0 ? 0.4 * sr : 0; if (d2 > 0) { live2 = 0; } }
+if (blkall > 0 && d2 > 0) { blk2 = 0.4 * sr; live2 = 0; }
 blk2 = max(0, blk2 - 1);
-bb = blk2 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 1.1047935619348714e-08 * sr * sr * sr * pow(f, -1.7);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k2 != lastk2) { lastk2 = k2; wait2 = w2 * sr / 1000; }
+go = 0;
 if (wait2 >= 0) {
     wait2 = wait2 - 1;
-    if (wait2 < 0) { burst2 = per; vel2 = v2; pol2 = noise() < 0 ? -1 : 1; env2 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait2 < 0) { if (human > 0 && live2 > 0) { hold2 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold2 > 0) { hold2 = hold2 - 1; if (hold2 <= 0) { go = 1; } }
+if (go > 0) { burst2 = per; vel2 = v2; pol2 = noise() < 0 ? -1 : 1; env2 = swelling > 0 ? 0 : 1; plucked = 1; live2 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live2 = max(0, live2 - 1);
 x = 0;
 pkr = clamp(0.000481574 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst2 > 0) {
     pkx = ((pol2 * (burst2 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel2 * 0.32;
+    pkx2 = ((pol2 * (burst2 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel2 * 0.32;
     burst2 = burst2 - 1;
 }
 exlp2 = exlp2 + pickc * vel2 * (pkx - exlp2);
 x = exlp2;
-y = dl2.read(look, interp="cubic");
-yd = dl2.read(look + 0.000171991 * sr, interp="cubic");
-lp2 = (1 - bb) * y + bb * lp2;
-dl2.write(clamp((lp2 + (blk2 > 0 ? 0 : coup2 * 0.008)) * exp(-6.9078 * per / ((blk2 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env2 = swelling ? min(1, env2 + swinc) : 1;
+exlp22 = exlp22 + pickc * vel2 * (pkx2 - exlp22);
+y = dl2.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl2.read(look + 1 + 0.000171991 * sr, interp="cubic");
+look2 = min(8190, look * 1.000207966);                          // second polarization, a fraction of a cent away
+y2 = dl22.read(look2 + 1, interp="cubic");
+yd2 = dl22.read(look2 + 1 + 0.000171991 * sr, interp="cubic");
+lp2 = (1 - b) * y + b * lp2;
+sh2 = (1 - sha) * lp2 + sha * sh2;
+u = shg * lp2 + (1 - shg) * sh2;
+yl = ak * u + az2a; az2a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az2b; az2b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk2 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold2 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl2.write(clamp((u + (blk2 > 0 ? 0 : coup2 * 0.008)) * gl + x, -4, 4));
+lp22 = (1 - b) * y2 + b * lp22;
+sh22 = (1 - sha) * lp22 + sha * sh22;
+u2 = shg * lp22 + (1 - shg) * sh22;
+yl = ak * u2 + az22a; az22a = u2 - ak * yl;
+u2 = ak * yl + az22b; az22b = yl - ak * u2;
+dl22.write(clamp(u2 * gl + 0.5 * exlp22, -4, 4));
+env2 = swelling > 0 ? min(1, env2 + swinc) : 1;
 sy = y * env2 * env2 * xs2;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env2 * env2;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env2 * env2;      // what the pickup hears (both planes)
 xs2 = xs2 + 0.002 * (x2 - xs2); ts2 = ts2 + 0.002 * (t2 - ts2);
 tl2 = tl2 + 0.15 * (s - tl2);
 s = (tl2 + (s - tl2) * exp2(ts2 * 3 - 1.5)) * xs2;
@@ -500,8 +758,9 @@ symacc = symacc + sy;
 
 
 // string 3
-if (p3 != last3) { n = max(1, g3 * sr / 1000); slope3 = (p3 - cur3) / n; left3 = n; last3 = p3; }
-if (left3 > 0) { cur3 = cur3 + slope3; left3 = left3 - 1; if (left3 <= 0) { cur3 = last3; } }
+if (p3 != last3) { n = max(1, g3 * sr / 1000); st3 = cur3; tot3 = n; left3 = n; last3 = p3; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left3 > 0) { left3 = left3 - 1; cur3 = st3 + (last3 - st3) * (0.5 * (1 - left3 / tot3) + 0.25 * (1 - cos(pi * (1 - left3 / tot3)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -514,33 +773,64 @@ f = mtof(cur3 + vibamt + -0.015);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d3 != lastd3) { lastd3 = d3; blk3 = d3 > 0 ? 0.4 * sr : 0; }
-if (blkall && d3 > 0) { blk3 = 0.4 * sr; }
+if (d3 != lastd3) { lastd3 = d3; blk3 = d3 > 0 ? 0.4 * sr : 0; if (d3 > 0) { live3 = 0; } }
+if (blkall > 0 && d3 > 0) { blk3 = 0.4 * sr; live3 = 0; }
 blk3 = max(0, blk3 - 1);
-bb = blk3 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 1.70498048786939e-08 * sr * sr * sr * pow(f, -1.7);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k3 != lastk3) { lastk3 = k3; wait3 = w3 * sr / 1000; }
+go = 0;
 if (wait3 >= 0) {
     wait3 = wait3 - 1;
-    if (wait3 < 0) { burst3 = per; vel3 = v3; pol3 = noise() < 0 ? -1 : 1; env3 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait3 < 0) { if (human > 0 && live3 > 0) { hold3 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold3 > 0) { hold3 = hold3 - 1; if (hold3 <= 0) { go = 1; } }
+if (go > 0) { burst3 = per; vel3 = v3; pol3 = noise() < 0 ? -1 : 1; env3 = swelling > 0 ? 0 : 1; plucked = 1; live3 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live3 = max(0, live3 - 1);
 x = 0;
 pkr = clamp(0.000606745 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst3 > 0) {
     pkx = ((pol3 * (burst3 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel3 * 0.32;
+    pkx2 = ((pol3 * (burst3 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel3 * 0.32;
     burst3 = burst3 - 1;
 }
 exlp3 = exlp3 + pickc * vel3 * (pkx - exlp3);
 x = exlp3;
-y = dl3.read(look, interp="cubic");
-yd = dl3.read(look + 0.000216695 * sr, interp="cubic");
-lp3 = (1 - bb) * y + bb * lp3;
-dl3.write(clamp((lp3 + (blk3 > 0 ? 0 : coup3 * 0.008)) * exp(-6.9078 * per / ((blk3 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env3 = swelling ? min(1, env3 + swinc) : 1;
+exlp23 = exlp23 + pickc * vel3 * (pkx2 - exlp23);
+y = dl3.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl3.read(look + 1 + 0.000216695 * sr, interp="cubic");
+look2 = min(8190, look * 0.999826728);                          // second polarization, a fraction of a cent away
+y2 = dl23.read(look2 + 1, interp="cubic");
+yd2 = dl23.read(look2 + 1 + 0.000216695 * sr, interp="cubic");
+lp3 = (1 - b) * y + b * lp3;
+sh3 = (1 - sha) * lp3 + sha * sh3;
+u = shg * lp3 + (1 - shg) * sh3;
+yl = ak * u + az3a; az3a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az3b; az3b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk3 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold3 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl3.write(clamp((u + (blk3 > 0 ? 0 : coup3 * 0.008)) * gl + x, -4, 4));
+lp23 = (1 - b) * y2 + b * lp23;
+sh23 = (1 - sha) * lp23 + sha * sh23;
+u2 = shg * lp23 + (1 - shg) * sh23;
+yl = ak * u2 + az23a; az23a = u2 - ak * yl;
+u2 = ak * yl + az23b; az23b = yl - ak * u2;
+dl23.write(clamp(u2 * gl + 0.5 * exlp23, -4, 4));
+env3 = swelling > 0 ? min(1, env3 + swinc) : 1;
 sy = y * env3 * env3 * xs3;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env3 * env3;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env3 * env3;      // what the pickup hears (both planes)
 xs3 = xs3 + 0.002 * (x3 - xs3); ts3 = ts3 + 0.002 * (t3 - ts3);
 tl3 = tl3 + 0.15 * (s - tl3);
 s = (tl3 + (s - tl3) * exp2(ts3 * 3 - 1.5)) * xs3;
@@ -551,8 +841,9 @@ symacc = symacc + sy;
 
 
 // string 4
-if (p4 != last4) { n = max(1, g4 * sr / 1000); slope4 = (p4 - cur4) / n; left4 = n; last4 = p4; }
-if (left4 > 0) { cur4 = cur4 + slope4; left4 = left4 - 1; if (left4 <= 0) { cur4 = last4; } }
+if (p4 != last4) { n = max(1, g4 * sr / 1000); st4 = cur4; tot4 = n; left4 = n; last4 = p4; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left4 > 0) { left4 = left4 - 1; cur4 = st4 + (last4 - st4) * (0.5 * (1 - left4 / tot4) + 0.25 * (1 - cos(pi * (1 - left4 / tot4)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -565,33 +856,64 @@ f = mtof(cur4 + vibamt + 0.01);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d4 != lastd4) { lastd4 = d4; blk4 = d4 > 0 ? 0.4 * sr : 0; }
-if (blkall && d4 > 0) { blk4 = 0.4 * sr; }
+if (d4 != lastd4) { lastd4 = d4; blk4 = d4 > 0 ? 0.4 * sr : 0; if (d4 > 0) { live4 = 0; } }
+if (blkall > 0 && d4 > 0) { blk4 = 0.4 * sr; live4 = 0; }
 blk4 = max(0, blk4 - 1);
-bb = blk4 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 5.0412786812596466e-08 * sr * sr * sr * pow(f, -1.7);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k4 != lastk4) { lastk4 = k4; wait4 = w4 * sr / 1000; }
+go = 0;
 if (wait4 >= 0) {
     wait4 = wait4 - 1;
-    if (wait4 < 0) { burst4 = per; vel4 = v4; pol4 = noise() < 0 ? -1 : 1; env4 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait4 < 0) { if (human > 0 && live4 > 0) { hold4 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold4 > 0) { hold4 = hold4 - 1; if (hold4 <= 0) { go = 1; } }
+if (go > 0) { burst4 = per; vel4 = v4; pol4 = noise() < 0 ? -1 : 1; env4 = swelling > 0 ? 0 : 1; plucked = 1; live4 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live4 = max(0, live4 - 1);
 x = 0;
 pkr = clamp(0.000809908 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst4 > 0) {
     pkx = ((pol4 * (burst4 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel4 * 0.32;
+    pkx2 = ((pol4 * (burst4 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel4 * 0.32;
     burst4 = burst4 - 1;
 }
 exlp4 = exlp4 + pickc * vel4 * (pkx - exlp4);
 x = exlp4;
-y = dl4.read(look, interp="cubic");
-yd = dl4.read(look + 0.000289253 * sr, interp="cubic");
-lp4 = (1 - bb) * y + bb * lp4;
-dl4.write(clamp((lp4 + (blk4 > 0 ? 0 : coup4 * 0.008)) * exp(-6.9078 * per / ((blk4 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env4 = swelling ? min(1, env4 + swinc) : 1;
+exlp24 = exlp24 + pickc * vel4 * (pkx2 - exlp24);
+y = dl4.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl4.read(look + 1 + 0.000289253 * sr, interp="cubic");
+look2 = min(8190, look * 1.00015597);                          // second polarization, a fraction of a cent away
+y2 = dl24.read(look2 + 1, interp="cubic");
+yd2 = dl24.read(look2 + 1 + 0.000289253 * sr, interp="cubic");
+lp4 = (1 - b) * y + b * lp4;
+sh4 = (1 - sha) * lp4 + sha * sh4;
+u = shg * lp4 + (1 - shg) * sh4;
+yl = ak * u + az4a; az4a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az4b; az4b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk4 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold4 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl4.write(clamp((u + (blk4 > 0 ? 0 : coup4 * 0.008)) * gl + x, -4, 4));
+lp24 = (1 - b) * y2 + b * lp24;
+sh24 = (1 - sha) * lp24 + sha * sh24;
+u2 = shg * lp24 + (1 - shg) * sh24;
+yl = ak * u2 + az24a; az24a = u2 - ak * yl;
+u2 = ak * yl + az24b; az24b = yl - ak * u2;
+dl24.write(clamp(u2 * gl + 0.5 * exlp24, -4, 4));
+env4 = swelling > 0 ? min(1, env4 + swinc) : 1;
 sy = y * env4 * env4 * xs4;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env4 * env4;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env4 * env4;      // what the pickup hears (both planes)
 xs4 = xs4 + 0.002 * (x4 - xs4); ts4 = ts4 + 0.002 * (t4 - ts4);
 tl4 = tl4 + 0.15 * (s - tl4);
 s = (tl4 + (s - tl4) * exp2(ts4 * 3 - 1.5)) * xs4;
@@ -602,8 +924,9 @@ symacc = symacc + sy;
 
 
 // string 5
-if (p5 != last5) { n = max(1, g5 * sr / 1000); slope5 = (p5 - cur5) / n; left5 = n; last5 = p5; }
-if (left5 > 0) { cur5 = cur5 + slope5; left5 = left5 - 1; if (left5 <= 0) { cur5 = last5; } }
+if (p5 != last5) { n = max(1, g5 * sr / 1000); st5 = cur5; tot5 = n; left5 = n; last5 = p5; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left5 > 0) { left5 = left5 - 1; cur5 = st5 + (last5 - st5) * (0.5 * (1 - left5 / tot5) + 0.25 * (1 - cos(pi * (1 - left5 / tot5)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -616,33 +939,64 @@ f = mtof(cur5 + vibamt + -0.005);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d5 != lastd5) { lastd5 = d5; blk5 = d5 > 0 ? 0.4 * sr : 0; }
-if (blkall && d5 > 0) { blk5 = 0.4 * sr; }
+if (d5 != lastd5) { lastd5 = d5; blk5 = d5 > 0 ? 0.4 * sr : 0; if (d5 > 0) { live5 = 0; } }
+if (blkall > 0 && d5 > 0) { blk5 = 0.4 * sr; live5 = 0; }
 blk5 = max(0, blk5 - 1);
-bb = blk5 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 1.9236554535125602e-07 * sr * sr * sr * pow(f, -1.7);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k5 != lastk5) { lastk5 = k5; wait5 = w5 * sr / 1000; }
+go = 0;
 if (wait5 >= 0) {
     wait5 = wait5 - 1;
-    if (wait5 < 0) { burst5 = per; vel5 = v5; pol5 = noise() < 0 ? -1 : 1; env5 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait5 < 0) { if (human > 0 && live5 > 0) { hold5 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold5 > 0) { hold5 = hold5 - 1; if (hold5 <= 0) { go = 1; } }
+if (go > 0) { burst5 = per; vel5 = v5; pol5 = noise() < 0 ? -1 : 1; env5 = swelling > 0 ? 0 : 1; plucked = 1; live5 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live5 = max(0, live5 - 1);
 x = 0;
 pkr = clamp(0.000963148 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst5 > 0) {
     pkx = ((pol5 * (burst5 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel5 * 0.32;
+    pkx2 = ((pol5 * (burst5 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel5 * 0.32;
     burst5 = burst5 - 1;
 }
 exlp5 = exlp5 + pickc * vel5 * (pkx - exlp5);
 x = exlp5;
-y = dl5.read(look, interp="cubic");
-yd = dl5.read(look + 0.000343982 * sr, interp="cubic");
-lp5 = (1 - bb) * y + bb * lp5;
-dl5.write(clamp((lp5 + (blk5 > 0 ? 0 : coup5 * 0.008)) * exp(-6.9078 * per / ((blk5 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env5 = swelling ? min(1, env5 + swinc) : 1;
+exlp25 = exlp25 + pickc * vel5 * (pkx2 - exlp25);
+y = dl5.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl5.read(look + 1 + 0.000343982 * sr, interp="cubic");
+look2 = min(8190, look * 0.999809403);                          // second polarization, a fraction of a cent away
+y2 = dl25.read(look2 + 1, interp="cubic");
+yd2 = dl25.read(look2 + 1 + 0.000343982 * sr, interp="cubic");
+lp5 = (1 - b) * y + b * lp5;
+sh5 = (1 - sha) * lp5 + sha * sh5;
+u = shg * lp5 + (1 - shg) * sh5;
+yl = ak * u + az5a; az5a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az5b; az5b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk5 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold5 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl5.write(clamp((u + (blk5 > 0 ? 0 : coup5 * 0.008)) * gl + x, -4, 4));
+lp25 = (1 - b) * y2 + b * lp25;
+sh25 = (1 - sha) * lp25 + sha * sh25;
+u2 = shg * lp25 + (1 - shg) * sh25;
+yl = ak * u2 + az25a; az25a = u2 - ak * yl;
+u2 = ak * yl + az25b; az25b = yl - ak * u2;
+dl25.write(clamp(u2 * gl + 0.5 * exlp25, -4, 4));
+env5 = swelling > 0 ? min(1, env5 + swinc) : 1;
 sy = y * env5 * env5 * xs5;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env5 * env5;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env5 * env5;      // what the pickup hears (both planes)
 xs5 = xs5 + 0.002 * (x5 - xs5); ts5 = ts5 + 0.002 * (t5 - ts5);
 tl5 = tl5 + 0.15 * (s - tl5);
 s = (tl5 + (s - tl5) * exp2(ts5 * 3 - 1.5)) * xs5;
@@ -653,8 +1007,9 @@ symacc = symacc + sy;
 
 
 // string 6
-if (p6 != last6) { n = max(1, g6 * sr / 1000); slope6 = (p6 - cur6) / n; left6 = n; last6 = p6; }
-if (left6 > 0) { cur6 = cur6 + slope6; left6 = left6 - 1; if (left6 <= 0) { cur6 = last6; } }
+if (p6 != last6) { n = max(1, g6 * sr / 1000); st6 = cur6; tot6 = n; left6 = n; last6 = p6; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left6 > 0) { left6 = left6 - 1; cur6 = st6 + (last6 - st6) * (0.5 * (1 - left6 / tot6) + 0.25 * (1 - cos(pi * (1 - left6 / tot6)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -667,33 +1022,64 @@ f = mtof(cur6 + vibamt + 0.015);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d6 != lastd6) { lastd6 = d6; blk6 = d6 > 0 ? 0.4 * sr : 0; }
-if (blkall && d6 > 0) { blk6 = 0.4 * sr; }
+if (d6 != lastd6) { lastd6 = d6; blk6 = d6 > 0 ? 0.4 * sr : 0; if (d6 > 0) { live6 = 0; } }
+if (blkall > 0 && d6 > 0) { blk6 = 0.4 * sr; live6 = 0; }
 blk6 = max(0, blk6 - 1);
-bb = blk6 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 2.1621947545504022e-07 * sr * sr * sr * pow(f, -2);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k6 != lastk6) { lastk6 = k6; wait6 = w6 * sr / 1000; }
+go = 0;
 if (wait6 >= 0) {
     wait6 = wait6 - 1;
-    if (wait6 < 0) { burst6 = per; vel6 = v6; pol6 = noise() < 0 ? -1 : 1; env6 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait6 < 0) { if (human > 0 && live6 > 0) { hold6 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold6 > 0) { hold6 = hold6 - 1; if (hold6 <= 0) { go = 1; } }
+if (go > 0) { burst6 = per; vel6 = v6; pol6 = noise() < 0 ? -1 : 1; env6 = swelling > 0 ? 0 : 1; plucked = 1; live6 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live6 = max(0, live6 - 1);
 x = 0;
 pkr = clamp(0.001081097 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst6 > 0) {
     pkx = ((pol6 * (burst6 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel6 * 0.32;
+    pkx2 = ((pol6 * (burst6 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel6 * 0.32;
     burst6 = burst6 - 1;
 }
 exlp6 = exlp6 + pickc * vel6 * (pkx - exlp6);
 x = exlp6;
-y = dl6.read(look, interp="cubic");
-yd = dl6.read(look + 0.000386106 * sr, interp="cubic");
-lp6 = (1 - bb) * y + bb * lp6;
-dl6.write(clamp((lp6 + (blk6 > 0 ? 0 : coup6 * 0.008)) * exp(-6.9078 * per / ((blk6 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env6 = swelling ? min(1, env6 + swinc) : 1;
+exlp26 = exlp26 + pickc * vel6 * (pkx2 - exlp26);
+y = dl6.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl6.read(look + 1 + 0.000386106 * sr, interp="cubic");
+look2 = min(8190, look * 1.000173302);                          // second polarization, a fraction of a cent away
+y2 = dl26.read(look2 + 1, interp="cubic");
+yd2 = dl26.read(look2 + 1 + 0.000386106 * sr, interp="cubic");
+lp6 = (1 - b) * y + b * lp6;
+sh6 = (1 - sha) * lp6 + sha * sh6;
+u = shg * lp6 + (1 - shg) * sh6;
+yl = ak * u + az6a; az6a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az6b; az6b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk6 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold6 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl6.write(clamp((u + (blk6 > 0 ? 0 : coup6 * 0.008)) * gl + x, -4, 4));
+lp26 = (1 - b) * y2 + b * lp26;
+sh26 = (1 - sha) * lp26 + sha * sh26;
+u2 = shg * lp26 + (1 - shg) * sh26;
+yl = ak * u2 + az26a; az26a = u2 - ak * yl;
+u2 = ak * yl + az26b; az26b = yl - ak * u2;
+dl26.write(clamp(u2 * gl + 0.5 * exlp26, -4, 4));
+env6 = swelling > 0 ? min(1, env6 + swinc) : 1;
 sy = y * env6 * env6 * xs6;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env6 * env6;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env6 * env6;      // what the pickup hears (both planes)
 xs6 = xs6 + 0.002 * (x6 - xs6); ts6 = ts6 + 0.002 * (t6 - ts6);
 tl6 = tl6 + 0.15 * (s - tl6);
 s = (tl6 + (s - tl6) * exp2(ts6 * 3 - 1.5)) * xs6;
@@ -704,8 +1090,9 @@ symacc = symacc + sy;
 
 
 // string 7
-if (p7 != last7) { n = max(1, g7 * sr / 1000); slope7 = (p7 - cur7) / n; left7 = n; last7 = p7; }
-if (left7 > 0) { cur7 = cur7 + slope7; left7 = left7 - 1; if (left7 <= 0) { cur7 = last7; } }
+if (p7 != last7) { n = max(1, g7 * sr / 1000); st7 = cur7; tot7 = n; left7 = n; last7 = p7; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left7 > 0) { left7 = left7 - 1; cur7 = st7 + (last7 - st7) * (0.5 * (1 - left7 / tot7) + 0.25 * (1 - cos(pi * (1 - left7 / tot7)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -718,33 +1105,64 @@ f = mtof(cur7 + vibamt + -0.01);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d7 != lastd7) { lastd7 = d7; blk7 = d7 > 0 ? 0.4 * sr : 0; }
-if (blkall && d7 > 0) { blk7 = 0.4 * sr; }
+if (d7 != lastd7) { lastd7 = d7; blk7 = d7 > 0 ? 0.4 * sr : 0; if (d7 > 0) { live7 = 0; } }
+if (blkall > 0 && d7 > 0) { blk7 = 0.4 * sr; live7 = 0; }
 blk7 = max(0, blk7 - 1);
-bb = blk7 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 3.0944014801214434e-07 * sr * sr * sr * pow(f, -2);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k7 != lastk7) { lastk7 = k7; wait7 = w7 * sr / 1000; }
+go = 0;
 if (wait7 >= 0) {
     wait7 = wait7 - 1;
-    if (wait7 < 0) { burst7 = per; vel7 = v7; pol7 = noise() < 0 ? -1 : 1; env7 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait7 < 0) { if (human > 0 && live7 > 0) { hold7 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold7 > 0) { hold7 = hold7 - 1; if (hold7 <= 0) { go = 1; } }
+if (go > 0) { burst7 = per; vel7 = v7; pol7 = noise() < 0 ? -1 : 1; env7 = swelling > 0 ? 0 : 1; plucked = 1; live7 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live7 = max(0, live7 - 1);
 x = 0;
 pkr = clamp(0.001213491 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst7 > 0) {
     pkx = ((pol7 * (burst7 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel7 * 0.32;
+    pkx2 = ((pol7 * (burst7 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel7 * 0.32;
     burst7 = burst7 - 1;
 }
 exlp7 = exlp7 + pickc * vel7 * (pkx - exlp7);
 x = exlp7;
-y = dl7.read(look, interp="cubic");
-yd = dl7.read(look + 0.00043339 * sr, interp="cubic");
-lp7 = (1 - bb) * y + bb * lp7;
-dl7.write(clamp((lp7 + (blk7 > 0 ? 0 : coup7 * 0.008)) * exp(-6.9078 * per / ((blk7 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env7 = swelling ? min(1, env7 + swinc) : 1;
+exlp27 = exlp27 + pickc * vel7 * (pkx2 - exlp27);
+y = dl7.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl7.read(look + 1 + 0.00043339 * sr, interp="cubic");
+look2 = min(8190, look * 0.999844054);                          // second polarization, a fraction of a cent away
+y2 = dl27.read(look2 + 1, interp="cubic");
+yd2 = dl27.read(look2 + 1 + 0.00043339 * sr, interp="cubic");
+lp7 = (1 - b) * y + b * lp7;
+sh7 = (1 - sha) * lp7 + sha * sh7;
+u = shg * lp7 + (1 - shg) * sh7;
+yl = ak * u + az7a; az7a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az7b; az7b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk7 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold7 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl7.write(clamp((u + (blk7 > 0 ? 0 : coup7 * 0.008)) * gl + x, -4, 4));
+lp27 = (1 - b) * y2 + b * lp27;
+sh27 = (1 - sha) * lp27 + sha * sh27;
+u2 = shg * lp27 + (1 - shg) * sh27;
+yl = ak * u2 + az27a; az27a = u2 - ak * yl;
+u2 = ak * yl + az27b; az27b = yl - ak * u2;
+dl27.write(clamp(u2 * gl + 0.5 * exlp27, -4, 4));
+env7 = swelling > 0 ? min(1, env7 + swinc) : 1;
 sy = y * env7 * env7 * xs7;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env7 * env7;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env7 * env7;      // what the pickup hears (both planes)
 xs7 = xs7 + 0.002 * (x7 - xs7); ts7 = ts7 + 0.002 * (t7 - ts7);
 tl7 = tl7 + 0.15 * (s - tl7);
 s = (tl7 + (s - tl7) * exp2(ts7 * 3 - 1.5)) * xs7;
@@ -755,8 +1173,9 @@ symacc = symacc + sy;
 
 
 // string 8
-if (p8 != last8) { n = max(1, g8 * sr / 1000); slope8 = (p8 - cur8) / n; left8 = n; last8 = p8; }
-if (left8 > 0) { cur8 = cur8 + slope8; left8 = left8 - 1; if (left8 <= 0) { cur8 = last8; } }
+if (p8 != last8) { n = max(1, g8 * sr / 1000); st8 = cur8; tot8 = n; left8 = n; last8 = p8; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left8 > 0) { left8 = left8 - 1; cur8 = st8 + (last8 - st8) * (0.5 * (1 - left8 / tot8) + 0.25 * (1 - cos(pi * (1 - left8 / tot8)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -769,33 +1188,64 @@ f = mtof(cur8 + vibamt + 0.005);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d8 != lastd8) { lastd8 = d8; blk8 = d8 > 0 ? 0.4 * sr : 0; }
-if (blkall && d8 > 0) { blk8 = 0.4 * sr; }
+if (d8 != lastd8) { lastd8 = d8; blk8 = d8 > 0 ? 0.4 * sr : 0; if (d8 > 0) { live8 = 0; } }
+if (blkall > 0 && d8 > 0) { blk8 = 0.4 * sr; live8 = 0; }
 blk8 = max(0, blk8 - 1);
-bb = blk8 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 4.3587114963685277e-07 * sr * sr * sr * pow(f, -2);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k8 != lastk8) { lastk8 = k8; wait8 = w8 * sr / 1000; }
+go = 0;
 if (wait8 >= 0) {
     wait8 = wait8 - 1;
-    if (wait8 < 0) { burst8 = per; vel8 = v8; pol8 = noise() < 0 ? -1 : 1; env8 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait8 < 0) { if (human > 0 && live8 > 0) { hold8 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold8 > 0) { hold8 = hold8 - 1; if (hold8 <= 0) { go = 1; } }
+if (go > 0) { burst8 = per; vel8 = v8; pol8 = noise() < 0 ? -1 : 1; env8 = swelling > 0 ? 0 : 1; plucked = 1; live8 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live8 = max(0, live8 - 1);
 x = 0;
 pkr = clamp(0.001362097 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst8 > 0) {
     pkx = ((pol8 * (burst8 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel8 * 0.32;
+    pkx2 = ((pol8 * (burst8 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel8 * 0.32;
     burst8 = burst8 - 1;
 }
 exlp8 = exlp8 + pickc * vel8 * (pkx - exlp8);
 x = exlp8;
-y = dl8.read(look, interp="cubic");
-yd = dl8.read(look + 0.000486463 * sr, interp="cubic");
-lp8 = (1 - bb) * y + bb * lp8;
-dl8.write(clamp((lp8 + (blk8 > 0 ? 0 : coup8 * 0.008)) * exp(-6.9078 * per / ((blk8 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env8 = swelling ? min(1, env8 + swinc) : 1;
+exlp28 = exlp28 + pickc * vel8 * (pkx2 - exlp28);
+y = dl8.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl8.read(look + 1 + 0.000486463 * sr, interp="cubic");
+look2 = min(8190, look * 1.000190634);                          // second polarization, a fraction of a cent away
+y2 = dl28.read(look2 + 1, interp="cubic");
+yd2 = dl28.read(look2 + 1 + 0.000486463 * sr, interp="cubic");
+lp8 = (1 - b) * y + b * lp8;
+sh8 = (1 - sha) * lp8 + sha * sh8;
+u = shg * lp8 + (1 - shg) * sh8;
+yl = ak * u + az8a; az8a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az8b; az8b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk8 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold8 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl8.write(clamp((u + (blk8 > 0 ? 0 : coup8 * 0.008)) * gl + x, -4, 4));
+lp28 = (1 - b) * y2 + b * lp28;
+sh28 = (1 - sha) * lp28 + sha * sh28;
+u2 = shg * lp28 + (1 - shg) * sh28;
+yl = ak * u2 + az28a; az28a = u2 - ak * yl;
+u2 = ak * yl + az28b; az28b = yl - ak * u2;
+dl28.write(clamp(u2 * gl + 0.5 * exlp28, -4, 4));
+env8 = swelling > 0 ? min(1, env8 + swinc) : 1;
 sy = y * env8 * env8 * xs8;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env8 * env8;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env8 * env8;      // what the pickup hears (both planes)
 xs8 = xs8 + 0.002 * (x8 - xs8); ts8 = ts8 + 0.002 * (t8 - ts8);
 tl8 = tl8 + 0.15 * (s - tl8);
 s = (tl8 + (s - tl8) * exp2(ts8 * 3 - 1.5)) * xs8;
@@ -806,8 +1256,9 @@ symacc = symacc + sy;
 
 
 // string 9
-if (p9 != last9) { n = max(1, g9 * sr / 1000); slope9 = (p9 - cur9) / n; left9 = n; last9 = p9; }
-if (left9 > 0) { cur9 = cur9 + slope9; left9 = left9 - 1; if (left9 <= 0) { cur9 = last9; } }
+if (p9 != last9) { n = max(1, g9 * sr / 1000); st9 = cur9; tot9 = n; left9 = n; last9 = p9; }
+// pedal/bar glide: half linear, half raised cosine, so the rod starts and stops smoothly (recordings can't resolve the shape)
+if (left9 > 0) { left9 = left9 - 1; cur9 = st9 + (last9 - st9) * (0.5 * (1 - left9 / tot9) + 0.25 * (1 - cos(pi * (1 - left9 / tot9)))); }
 // sympathetic resonance: the AVERAGE of every OTHER string's previous sample (never itself, so a
 // lone ringing string can't detune/feed itself), lowpassed then DC-blocked. DC-blocking is essential:
 // without it a steady/near-DC component would recirculate through a near-lossless string forever
@@ -820,33 +1271,64 @@ f = mtof(cur9 + vibamt + -0.015);
 per = sr / f;
 omega = twopi * f / sr;
 // a damp (d 0→1) blocks the string for 0.4 s, then it's open again to ring along sympathetically
-if (d9 != lastd9) { lastd9 = d9; blk9 = d9 > 0 ? 0.4 * sr : 0; }
-if (blkall && d9 > 0) { blk9 = 0.4 * sr; }
+if (d9 != lastd9) { lastd9 = d9; blk9 = d9 > 0 ? 0.4 * sr : 0; if (d9 > 0) { live9 = 0; } }
+if (blkall > 0 && d9 > 0) { blk9 = 0.4 * sr; live9 = 0; }
 blk9 = max(0, blk9 - 1);
-bb = blk9 > 0 ? bd : b;
-look = clamp(per - atan2(bb * sin(omega), 1 - bb * cos(omega)) / omega, 2, 8190);
+b = min(0.6, 0.01605 * pow(f / 440, -2.259) * tb);
+shg = dbtoa(-26.0 * pow(f / 440, 0.049) / f); sha = exp(-10.0 * omega);    // shelf gain above the corner, corner pole
+dr = 1 - sha * cos(omega); di = sha * sin(omega); dd = dr * dr + di * di;
+hr = shg + (1 - shg) * (1 - sha) * dr / dd; hi = -(1 - shg) * (1 - sha) * di / dd;   // shelf response at f, for tuning
+ib = 7.370162122797352e-07 * sr * sr * sr * pow(f, -2);                     // stiffness allpass coefficient for this pitch
+tk = pow(1 + (0.1 + 1.6 * f / sr) * ib, 1 / 3);
+ak = (1 - tk) / (1 + tk);
+look = clamp(per - atan2(b * sin(omega), 1 - b * cos(omega)) / omega + atan2(hi, hr) / omega
+    - 2 * (atan2(sin(omega), ak + cos(omega)) + atan2(-ak * sin(omega), 1 + ak * cos(omega))) / omega, 2, 8190);
 if (k9 != lastk9) { lastk9 = k9; wait9 = w9 * sr / 1000; }
+go = 0;
 if (wait9 >= 0) {
     wait9 = wait9 - 1;
-    if (wait9 < 0) { burst9 = per; vel9 = v9; pol9 = noise() < 0 ? -1 : 1; env9 = swelling ? 0 : 1; plucked = 1; }
+    // human: re-picking a ringing string touches it first (heavy loss for a few ms), then the new burst starts
+    if (wait9 < 0) { if (human > 0 && live9 > 0) { hold9 = 0.008 * sr; } else { go = 1; } }
 }
+if (hold9 > 0) { hold9 = hold9 - 1; if (hold9 <= 0) { go = 1; } }
+if (go > 0) { burst9 = per; vel9 = v9; pol9 = noise() < 0 ? -1 : 1; env9 = swelling > 0 ? 0 : 1; plucked = 1; live9 = sustain * sr / 2000; }   // live: picked less than half the 60 dB time ago (about -30 dB)
+live9 = max(0, live9 - 1);
 x = 0;
 pkr = clamp(0.001619816 * sr / per, 0.1, 0.5);    // the pick point as a fraction of the sounding string (never past the middle)
 pkn = pkr * per;                            // samples of the period spent on the "high" level
-pkx = 0;
+pkx = 0; pkx2 = 0;
+pkr2 = clamp(pkr * 1.35, 0.05, 0.5); pkn2 = pkr2 * per;   // second plane's pick point
 if (burst9 > 0) {
     pkx = ((pol9 * (burst9 <= pkn ? 1 : -pkn / (per - pkn))) * (1 - pkr) / sin(twopi * 0.5 * pkr) + 0.1 * noise()) * vel9 * 0.32;
+    pkx2 = ((pol9 * (burst9 <= pkn2 ? 1 : -pkn2 / (per - pkn2))) * (1 - pkr2) / sin(twopi * 0.5 * pkr2) + 0.1 * noise()) * vel9 * 0.32;
     burst9 = burst9 - 1;
 }
 exlp9 = exlp9 + pickc * vel9 * (pkx - exlp9);
 x = exlp9;
-y = dl9.read(look, interp="cubic");
-yd = dl9.read(look + 0.000578506 * sr, interp="cubic");
-lp9 = (1 - bb) * y + bb * lp9;
-dl9.write(clamp((lp9 + (blk9 > 0 ? 0 : coup9 * 0.008)) * exp(-6.9078 * per / ((blk9 > 0 ? 150 : sustain) * sr / 1000)) + x, -4, 4));
-env9 = swelling ? min(1, env9 + swinc) : 1;
+exlp29 = exlp29 + pickc * vel9 * (pkx2 - exlp29);
+y = dl9.read(look + 1, interp="cubic");                 // + 1: gen~'s cubic read is one sample short (measured in Max)
+yd = dl9.read(look + 1 + 0.000578506 * sr, interp="cubic");
+look2 = min(8190, look * 0.999792077);                          // second polarization, a fraction of a cent away
+y2 = dl29.read(look2 + 1, interp="cubic");
+yd2 = dl29.read(look2 + 1 + 0.000578506 * sr, interp="cubic");
+lp9 = (1 - b) * y + b * lp9;
+sh9 = (1 - sha) * lp9 + sha * sh9;
+u = shg * lp9 + (1 - shg) * sh9;
+yl = ak * u + az9a; az9a = u - ak * yl;              // stiffness: the allpass pair sharpens the upper partials
+u = ak * yl + az9b; az9b = yl - ak * u;
+// a palm damp falls 60 dB in 150 ms at 300 Hz, slower on low strings, at most 375 ms (Wavelore palm-damp samples)
+gl = exp(-6.9078 * per / (blk9 > 0 ? 150 * min(2.5, pow(300 / f, 1.5)) * sr / 1000 : sustain * sr / 1000 * pow(421.4 / f, 0.793)));
+if (hold9 > 0) { gl = gl * exp(-287.82 / f); }      // -287.82 = REPICK_DB over REPICK_S, per pass of the loop
+dl9.write(clamp((u + (blk9 > 0 ? 0 : coup9 * 0.008)) * gl + x, -4, 4));
+lp29 = (1 - b) * y2 + b * lp29;
+sh29 = (1 - sha) * lp29 + sha * sh29;
+u2 = shg * lp29 + (1 - shg) * sh29;
+yl = ak * u2 + az29a; az29a = u2 - ak * yl;
+u2 = ak * yl + az29b; az29b = yl - ak * u2;
+dl29.write(clamp(u2 * gl + 0.5 * exlp29, -4, 4));
+env9 = swelling > 0 ? min(1, env9 + swinc) : 1;
 sy = y * env9 * env9 * xs9;                     // the string itself: feeds the sympathetic bus (strings couple at the bridge, before the pickup)
-s = (y - yd) * 0.81 * env9 * env9;      // what the pickup hears
+s = (y - yd + y2 - yd2) * 0.7245 * env9 * env9;      // what the pickup hears (both planes)
 xs9 = xs9 + 0.002 * (x9 - xs9); ts9 = ts9 + 0.002 * (t9 - ts9);
 tl9 = tl9 + 0.15 * (s - tl9);
 s = (tl9 + (s - tl9) * exp2(ts9 * 3 - 1.5)) * xs9;
@@ -855,10 +1337,10 @@ R = R + s * 0.309;
 lasts9 = sy;
 symacc = symacc + sy;
 
-if (plucked) { vibenv = 0; }
+if (plucked > 0) { vibenv = 0; if (human > 0) { vibenv = -0.4286 * (0.5 + 0.5 * noise()); } }
 symsum = symacc;
-puom = twopi * 4000 / sr;
-pual = sin(puom) / (2 * 1.5);
+puom = twopi * 1300 / sr;
+pual = sin(puom) / (2 * 2.21);
 puc = cos(puom);
 pub0 = (1 - puc) / 2; pub1 = 1 - puc;
 pua0 = 1 + pual; pua1 = -2 * puc; pua2 = 1 - pual;
@@ -868,6 +1350,36 @@ puxl2 = puxl1; puxl1 = puxl0; puyl2 = puyl1; puyl1 = puyl0; L = puyl0;
 puxr0 = R;
 puyr0 = (pub0 * puxr0 + pub1 * puxr1 + pub0 * puxr2 - pua1 * puyr1 - pua2 * puyr2) / pua0;
 puxr2 = puxr1; puxr1 = puxr0; puyr2 = puyr1; puyr1 = puyr0; R = puyr0;
+aqw = twopi * 208 / sr; aqa = sin(aqw) / (2 * 0.68); aqc = cos(aqw); aqg = pow(10, 8.2 / 40);
+aqb0 = aqg * aqa + 1; aqb1 = -2 * aqc; aqb2 = 1 - aqg * aqa; aqa0 = 1 + aqa / aqg; aqa1 = -2 * aqc; aqa2 = 1 - aqa / aqg;
+aqy = (aqb0 * L + aqb1 * aq0lx1 + aqb2 * aq0lx2 - aqa1 * aq0ly1 - aqa2 * aq0ly2) / aqa0;
+aq0lx2 = aq0lx1; aq0lx1 = L; aq0ly2 = aq0ly1; aq0ly1 = aqy; L = L + amp * (aqy - L);
+aqy = (aqb0 * R + aqb1 * aq0rx1 + aqb2 * aq0rx2 - aqa1 * aq0ry1 - aqa2 * aq0ry2) / aqa0;
+aq0rx2 = aq0rx1; aq0rx1 = R; aq0ry2 = aq0ry1; aq0ry1 = aqy; R = R + amp * (aqy - R);
+aqw = twopi * 658 / sr; aqa = sin(aqw) / (2 * 0.63); aqc = cos(aqw); aqg = pow(10, -17.5 / 40);
+aqb0 = aqg * aqa + 1; aqb1 = -2 * aqc; aqb2 = 1 - aqg * aqa; aqa0 = 1 + aqa / aqg; aqa1 = -2 * aqc; aqa2 = 1 - aqa / aqg;
+aqy = (aqb0 * L + aqb1 * aq1lx1 + aqb2 * aq1lx2 - aqa1 * aq1ly1 - aqa2 * aq1ly2) / aqa0;
+aq1lx2 = aq1lx1; aq1lx1 = L; aq1ly2 = aq1ly1; aq1ly1 = aqy; L = L + amp * (aqy - L);
+aqy = (aqb0 * R + aqb1 * aq1rx1 + aqb2 * aq1rx2 - aqa1 * aq1ry1 - aqa2 * aq1ry2) / aqa0;
+aq1rx2 = aq1rx1; aq1rx1 = R; aq1ry2 = aq1ry1; aq1ry1 = aqy; R = R + amp * (aqy - R);
+aqw = twopi * 3677 / sr; aqa = sin(aqw) / (2 * 0.84); aqc = cos(aqw); aqg = pow(10, 24.3 / 40);
+aqb0 = aqg * aqa + 1; aqb1 = -2 * aqc; aqb2 = 1 - aqg * aqa; aqa0 = 1 + aqa / aqg; aqa1 = -2 * aqc; aqa2 = 1 - aqa / aqg;
+aqy = (aqb0 * L + aqb1 * aq2lx1 + aqb2 * aq2lx2 - aqa1 * aq2ly1 - aqa2 * aq2ly2) / aqa0;
+aq2lx2 = aq2lx1; aq2lx1 = L; aq2ly2 = aq2ly1; aq2ly1 = aqy; L = L + amp * (aqy - L);
+aqy = (aqb0 * R + aqb1 * aq2rx1 + aqb2 * aq2rx2 - aqa1 * aq2ry1 - aqa2 * aq2ry2) / aqa0;
+aq2rx2 = aq2rx1; aq2rx1 = R; aq2ry2 = aq2ry1; aq2ry1 = aqy; R = R + amp * (aqy - R);
+aqw = twopi * 11519 / sr; aqa = sin(aqw) / (2 * 2.0); aqc = cos(aqw); aqg = pow(10, 0 / 40);
+aqb0 = (1 - aqc) / 2; aqb1 = 1 - aqc; aqb2 = aqb0; aqa0 = 1 + aqa; aqa1 = -2 * aqc; aqa2 = 1 - aqa;
+aqy = (aqb0 * L + aqb1 * aq3lx1 + aqb2 * aq3lx2 - aqa1 * aq3ly1 - aqa2 * aq3ly2) / aqa0;
+aq3lx2 = aq3lx1; aq3lx1 = L; aq3ly2 = aq3ly1; aq3ly1 = aqy; L = L + amp * (aqy - L);
+aqy = (aqb0 * R + aqb1 * aq3rx1 + aqb2 * aq3rx2 - aqa1 * aq3ry1 - aqa2 * aq3ry2) / aqa0;
+aq3rx2 = aq3rx1; aq3rx1 = R; aq3ry2 = aq3ry1; aq3ry1 = aqy; R = R + amp * (aqy - R);
+L = L * (1 + amp * 0.0351);
+R = R * (1 + amp * 0.0351);
+rdin = max(abs(L), abs(R)) * 0.7;
+rdenv = rdenv + (rdin > rdenv ? 1 : 1 / (1.5 * samplerate)) * (rdin - rdenv);
+rdg = 1 + human * (clamp(pow(0.25 / max(rdenv, 0.001), 0.5), 0.3, 2.512) - 1);
+L = L * rdg; R = R * rdg;
 dryl = tanh(L * 0.7);
 dryr = tanh(R * 0.7);
 rin = (dryl + dryr) * 0.04;

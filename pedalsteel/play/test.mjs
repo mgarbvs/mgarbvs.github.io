@@ -1,5 +1,6 @@
 // node test.mjs [sampleRate]: brain -> engine, offline. Benchmarks realtime factor, then plays E major -> legato A major
-// and checks the output (non-silent, finite, peak < 1, spectrum matches the chord). Exits non-zero on failure.
+// checks the output (non-silent, finite, peak < 1, spectrum matches the chord), and checks single-string tuning.
+// Exits non-zero on failure.
 import { readFileSync } from "node:fs";
 import assert from "node:assert";
 import { Engine } from "./engine.js";
@@ -87,5 +88,30 @@ function checkChord(x, notes, label) {
     [61, 64, 69].forEach((n) => b.noteoff(n));
     const tail = b.advance(2);
     for (const v of tail) assert(Number.isFinite(v) && Math.abs(v) < 1, "release tail");
+}
+
+// 3. Tuning: single strings low to high, vibrato off (Sweet is brain-only and not involved), against the note plus the
+// string's intended detune. A one-sample error in the loop delay is 4 cents at B2 and over 50 at F#6.
+{
+    const DETUNE = [1.5, -1, 0.5, -1.5, 1, -0.5, 1.5, -1, 0.5, -1.5]; // cents, strings 1..10 (build_maxpat.py)
+    const errs = [[9, 47], [3, 64], [0, 80], [2, 90]].map(([s, note]) => {
+        const eng = new Engine(rd("engine.genexpr"), SR);
+        for (const [k, v] of [["reverb", 0], ["vib", 0], ["p" + s, note], ["d" + s, 0], ["k" + s, 1]]) eng.set(k, v);
+        const x = eng.run(0.6)[0].subarray(Math.round(0.3 * SR));
+        const level = (c) => { // Hann-windowed DFT magnitude at c cents from the target
+            const w = 2 * Math.PI * hz(note + (DETUNE[s] + c) / 100) / SR;
+            let re = 0, im = 0;
+            for (let i = 0; i < x.length; i++) { const y = x[i] * (1 - Math.cos(2 * Math.PI * i / x.length)); re += y * Math.cos(w * i); im += y * Math.sin(w * i); }
+            return re * re + im * im;
+        };
+        let best = 0;
+        for (const [span, step] of [[80, 5], [5, 0.25]]) {
+            const mid = best;
+            for (let c = mid - span; c <= mid + span; c += step) if (level(c) > level(best)) best = c;
+        }
+        console.log("tuning: string " + (s + 1) + " note " + note + ": " + best.toFixed(2) + " cents");
+        return best;
+    });
+    assert(errs.every((c) => Math.abs(c) < 4), "out of tune: " + errs.map((c) => c.toFixed(1)));
     console.log("all tests passed");
 }

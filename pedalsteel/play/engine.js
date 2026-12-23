@@ -4,7 +4,8 @@
 
 function Delay(n) { this.buf = new Float64Array(n); this.i = 0; this.m = (n & (n - 1)) ? 0 : n - 1; }
 Delay.prototype.write = function (x) { this.buf[this.i] = x; this.i = this.m ? (this.i + 1) & this.m : (this.i + 1) % this.buf.length; };
-Delay.prototype.read = function (t) { // t samples ago, t=1 = last write; Catmull-Rom cubic
+Delay.prototype.read = function (t, interp) { // t samples ago, t=1 = last write; Catmull-Rom cubic
+    if (interp === "cubic") t -= 1; // real gen~'s cubic read is one sample shorter than its linear one (measured in Max)
     var b = this.buf, n = b.length, m = this.m, pos = this.i - t, i1 = Math.floor(pos), fr = pos - i1, a, c, d, e;
     if (m) { a = b[(i1 - 1) & m]; c = b[i1 & m]; d = b[(i1 + 1) & m]; e = b[(i1 + 2) & m]; }
     else { a = b[(((i1 - 1) % n) + n) % n]; c = b[((i1 % n) + n) % n]; d = b[(((i1 + 1) % n) + n) % n]; e = b[(((i1 + 2) % n) + n) % n]; }
